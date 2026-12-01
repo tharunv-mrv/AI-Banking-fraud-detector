@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}Account Dossier {{ account.account_number }} - SentinelBank AI{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb & Header -->
+<div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-1 small">
+                <li class="breadcrumb-item"><a href="{{ url_for('accounts.index') }}" class="text-decoration-none" style="color: var(--blue-primary);">Accounts</a></li>
+                <li class="breadcrumb-item active text-secondary">{{ account.account_number }}</li>
+            </ol>
+        </nav>
+        <div class="d-flex align-items-center gap-3">
+            <h4 class="fw-bold mb-0" style="color: var(--navy-deep);">Account: <span class="font-monospace text-primary">{{ account.account_number }}</span></h4>
+            {% if account.status == 'ACTIVE' %}
+                <span class="badge" style="background-color: #E6F4EA; color: var(--success-green); font-weight:600;">ACTIVE</span>
+            {% elif account.status == 'SUSPENDED' %}
+                <span class="badge" style="background-color: #FCE8E6; color: var(--danger-red); font-weight:600;">SUSPENDED</span>
+            {% else %}
+                <span class="badge bg-secondary">{{ account.status }}</span>
+            {% endif %}
+        </div>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{{ url_for('transactions.create', account_id=account.account_id) }}" class="btn btn-sm btn-primary shadow-sm">
+            <i class="bi bi-shield-plus me-1"></i> Post Transaction
+        </a>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <!-- Account Information (4 cols) -->
+    <div class="col-lg-4">
+        <div class="card card-enterprise h-100">
+            <div class="card-header bg-white border-bottom py-3">
+                <h6 class="fw-bold mb-0" style="color: var(--navy-deep);">
+                    <i class="bi bi-wallet2 text-primary me-2"></i>Account Overview
+                </h6>
+                <small class="text-secondary">Depository balance &amp; configuration</small>
+            </div>
+            <div class="card-body p-4">
+                <div class="p-3 rounded-3 mb-4 text-center border" style="background-color: var(--blue-light); border-color: #B2C7DE !important;">
+                    <span class="text-secondary small d-block text-uppercase fw-semibold" style="font-size:0.75rem;">Current Available Balance</span>
+                    <h2 class="fw-bold mb-0" style="color: var(--navy-deep);">{{ account.balance | currency }}</h2>
+                    <span class="text-secondary small">{{ account.currency }}</span>
+                </div>
+
+                <ul class="list-group list-group-flush small mb-4">
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-0 py-2 border-bottom">
+                        <span class="text-secondary">Account Holder:</span>
+                        <a href="{{ url_for('customers.detail', customer_id=account.customer_id) }}" class="fw-semibold text-decoration-none" style="color: var(--blue-primary);">
+                            {{ account.customer.full_name }}
+                        </a>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-0 py-2 border-bottom">
+                        <span class="text-secondary">Account Type:</span>
+                        <span class="badge bg-light text-dark border">{{ account.account_type }}</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-0 py-2 border-bottom">
+                        <span class="text-secondary">Operational Status:</span>
+                        <span class="fw-semibold text-dark">{{ account.status }}</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-0 py-2">
+                        <span class="text-secondary">Opened Date:</span>
+                        <span class="text-dark">{{ account.opened_date }}</span>
+                    </li>
+                </ul>
+
+                <form method="POST" action="{{ url_for('accounts.change_status', account_id=account.account_id) }}" class="p-3 bg-light rounded border">
+                    <label class="form-label text-secondary small fw-medium mb-1">Update Operational Status</label>
+                    <div class="input-group input-group-sm">
+                        <select name="status" class="form-select">
+                            <option value="ACTIVE" {% if account.status == 'ACTIVE' %}selected{% endif %}>ACTIVE</option>
+                            <option value="DORMANT" {% if account.status == 'DORMANT' %}selected{% endif %}>DORMANT</option>
+                            <option value="SUSPENDED" {% if account.status == 'SUSPENDED' %}selected{% endif %}>SUSPENDED</option>
+                            <option value="CLOSED" {% if account.status == 'CLOSED' %}selected{% endif %}>CLOSED</option>
+                        </select>
+                        <button type="submit" class="btn btn-outline-primary" data-confirm="Are you sure you want to change the operational status of this account?">Apply</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Account Transactions History (8 cols) -->
+    <div class="col-lg-8">
+        <div class="card card-enterprise h-100">
+            <div class="card-header bg-white border-bottom py-3 d-flex align-items-center justify-content-between">
+                <div>
+                    <h6 class="fw-bold mb-0" style="color: var(--navy-deep);">
+                        <i class="bi bi-clock-history text-primary me-2"></i>Recent Transactions on this Account
+                    </h6>
+                    <small class="text-secondary">Last 15 ledger entries with risk classifications</small>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-enterprise mb-0 align-middle">
+                    <thead>
+                        <tr>
+                            <th>Ref</th>
+                            <th>Amount</th>
+                            <th>Channel</th>
+                            <th>Category</th>
+                            <th>Time</th>
+                            <th>AI Flag</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% set recent_txns = account.transactions.order_by(account.transactions.property.mapper.class.transaction_time.desc()).limit(15).all() %}
+                        {% if recent_txns %}
+                            {% for txn in recent_txns %}
+                            <tr>
+                                <td>
+                                    <a href="{{ url_for('transactions.detail', transaction_id=txn.transaction_id) }}" class="fw-semibold font-monospace text-decoration-none" style="color: var(--blue-primary);">
+                                        {{ txn.transaction_ref }}
+                                    </a>
+                                </td>
+                                <td class="fw-bold text-dark">{{ txn.amount | currency }}</td>
+                                <td><span class="badge bg-light text-dark border">{{ txn.channel }}</span></td>
+                                <td class="small text-secondary">{{ txn.merchant_category }}</td>
+                                <td class="small text-secondary">{{ txn.transaction_time | datetime_format }}</td>
+                                <td>
+                                    {% if txn.is_flagged %}
+                                        <span class="badge" style="background-color: #FCE8E6; color: var(--danger-red); font-weight:600;">FLAGGED</span>
+                                    {% else %}
+                                        <span class="badge" style="background-color: #E6F4EA; color: var(--success-green); font-weight:600;">NORMAL</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-end">
+                                    <a href="{{ url_for('transactions.detail', transaction_id=txn.transaction_id) }}" class="btn btn-sm btn-outline-secondary py-1 px-2">
+                                        View &rarr;
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="7" class="text-center py-5 text-muted">No transactions recorded for this account.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

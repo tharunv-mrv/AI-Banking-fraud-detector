@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block title %}Investigation Alert #{{ alert.alert_id }} - SentinelBank AI{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb & Header -->
+<div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-1 small">
+                <li class="breadcrumb-item"><a href="{{ url_for('alerts.index') }}" class="text-decoration-none" style="color: var(--blue-primary);">Alerts Queue</a></li>
+                <li class="breadcrumb-item active text-secondary">Case #{{ alert.alert_id }}</li>
+            </ol>
+        </nav>
+        <div class="d-flex align-items-center gap-2">
+            <h4 class="fw-bold mb-0" style="color: var(--navy-deep);">Fraud Alert Investigation #{{ alert.alert_id }}</h4>
+            {% if alert.status == 'OPEN' %}
+                <span class="badge" style="background-color: #FCE8E6; color: var(--danger-red); border: 1px solid rgba(217,48,37,0.3); font-weight:600;">OPEN</span>
+            {% elif alert.status == 'UNDER_REVIEW' %}
+                <span class="badge" style="background-color: #FEF7E0; color: #B06000; border: 1px solid rgba(249,171,0,0.3); font-weight:600;">UNDER REVIEW</span>
+            {% elif alert.status == 'CONFIRMED_FRAUD' %}
+                <span class="badge bg-danger">CONFIRMED FRAUD</span>
+            {% else %}
+                <span class="badge" style="background-color: #E6F4EA; color: var(--success-green); border: 1px solid rgba(24,128,56,0.3); font-weight:600;">FALSE POSITIVE</span>
+            {% endif %}
+            <span class="badge" style="background-color: var(--navy-deep); color: white;">PRIORITY: {{ alert.priority }}</span>
+        </div>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{{ url_for('alerts.index') }}" class="btn btn-outline-secondary btn-sm">
+            &larr; Back to Queue
+        </a>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <!-- Transaction & ML Context (7 cols) -->
+    <div class="col-lg-7">
+        <div class="card card-enterprise h-100">
+            <div class="card-header bg-white border-bottom py-3">
+                <h6 class="fw-bold mb-0" style="color: var(--navy-deep);">
+                    <i class="bi bi-shield-shaded text-danger me-2"></i>Suspicious Transaction Evidence &amp; Signals
+                </h6>
+                <small class="text-secondary">Direct parameters ingested from core transaction banking ledger</small>
+            </div>
+            <div class="card-body p-4">
+                {% set txn = alert.transaction %}
+                {% set fa = alert.fraud_analysis %}
+
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <span class="text-secondary small d-block">Transaction Reference</span>
+                        <a href="{{ url_for('transactions.detail', transaction_id=txn.transaction_id) }}" class="fw-bold font-monospace text-decoration-none" style="color: var(--blue-primary);">
+                            {{ txn.transaction_ref }}
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        <span class="text-secondary small d-block">Transaction Amount</span>
+                        <span class="fw-bold fs-5 text-danger">{{ txn.amount | currency }} {{ txn.currency }}</span>
+                    </div>
+                    <div class="col-md-6">
+                        <span class="text-secondary small d-block">Account Holder</span>
+                        <a href="{{ url_for('customers.detail', customer_id=txn.account.customer_id) }}" class="fw-semibold text-decoration-none" style="color: var(--blue-primary);">
+                            {{ txn.account.customer.full_name }}
+                        </a>
+                        <span class="text-secondary small d-block font-monospace">{{ txn.account.account_number }}</span>
+                    </div>
+                    <div class="col-md-6">
+                        <span class="text-secondary small d-block">Channel &amp; Type</span>
+                        <span class="badge bg-light text-dark border">{{ txn.channel }}</span>
+                        <span class="text-secondary small">&bull; {{ txn.transaction_type }}</span>
+                    </div>
+                    <div class="col-md-6">
+                        <span class="text-secondary small d-block">Merchant Category</span>
+                        <span class="fw-medium text-dark">{{ txn.merchant_category }}</span>
+                    </div>
+                    <div class="col-md-6">
+                        <span class="text-secondary small d-block">Recorded Timestamp</span>
+                        <span class="text-dark">{{ txn.transaction_time | datetime_format }}</span>
+                    </div>
+                </div>
+
+                <hr class="my-3">
+                <h6 class="fw-bold small text-dark mb-2">Automated Surveillance Rule Triggered:</h6>
+                <div class="p-3 bg-light rounded-2 border mb-3 font-monospace small text-dark">
+                    <i class="bi bi-terminal me-2 text-primary"></i>{{ alert.rule_triggered }}
+                </div>
+
+                {% if fa %}
+                <h6 class="fw-bold small text-dark mb-2">Machine Learning Risk Factor Signals:</h6>
+                <ul class="list-group list-group-flush small mb-3">
+                    {% for factor in fa.factors %}
+                    <li class="list-group-item px-0 text-secondary border-0 py-1">
+                        <i class="bi bi-exclamation-octagon-fill text-danger me-2"></i> {{ factor }}
+                    </li>
+                    {% endfor %}
+                </ul>
+                <div class="p-3 rounded border d-flex justify-content-between align-items-center" style="background-color: var(--blue-light);">
+                    <span class="small text-secondary">Model Version: <code class="text-dark">{{ fa.model_version }}</code></span>
+                    <span class="small">Calibrated Risk Probability: <strong class="text-danger fs-6">{{ (fa.risk_score * 100) | round(2) }}%</strong></span>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Compliance Adjudication Form (5 cols) -->
+    <div class="col-lg-5">
+        <div class="card card-enterprise h-100">
+            <div class="card-header bg-white border-bottom py-3">
+                <h6 class="fw-bold mb-0" style="color: var(--navy-deep);">
+                    <i class="bi bi-person-check text-primary me-2"></i>Analyst Adjudication &amp; Decision
+                </h6>
+                <small class="text-secondary">Record compliance action with tamper-evident audit logging</small>
+            </div>
+            <div class="card-body p-4">
+                {% if alert.reviewed_at %}
+                <div class="p-3 rounded border mb-4" style="background-color: var(--blue-light); border-color: #B2C7DE !important;">
+                    <div class="fw-bold text-dark small mb-1">
+                        <i class="bi bi-check2-circle text-primary me-1"></i> Prior Adjudication Recorded:
+                    </div>
+                    <div class="small text-secondary">
+                        Officer: <strong>{{ alert.reviewer.full_name if alert.reviewer else 'Compliance Officer' }}</strong> on {{ alert.reviewed_at | datetime_format }}
+                    </div>
+                    <div class="mt-2 p-2 bg-white rounded border small text-dark">
+                        <em>"{{ alert.review_notes }}"</em>
+                    </div>
+                </div>
+                {% endif %}
+
+                <form method="POST" action="{{ url_for('alerts.review', alert_id=alert.alert_id) }}">
+                    <div class="mb-3">
+                        <label class="form-label text-secondary small fw-medium">Adjudication Verdict *</label>
+                        <select name="status" class="form-select" required>
+                            <option value="UNDER_REVIEW" {% if alert.status == 'UNDER_REVIEW' %}selected{% endif %}>UNDER REVIEW (Escalate / Awaiting Verification)</option>
+                            <option value="CONFIRMED_FRAUD" {% if alert.status == 'CONFIRMED_FRAUD' %}selected{% endif %}>CONFIRMED FRAUD (Account Compromised)</option>
+                            <option value="FALSE_POSITIVE" {% if alert.status == 'FALSE_POSITIVE' %}selected{% endif %}>FALSE POSITIVE (Verified Legitimate by Holder)</option>
+                            <option value="OPEN" {% if alert.status == 'OPEN' %}selected{% endif %}>RE-OPEN (Pending Further Evidence)</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label text-secondary small fw-medium">Analyst Regulatory Notes *</label>
+                        <textarea class="form-control" name="notes" rows="4" placeholder="Detail verification steps, customer contact outcome, card re-issuance, or rationale..." required>{{ alert.review_notes or '' }}</textarea>
+                        <small class="text-secondary" style="font-size:0.75rem;">Mandatory compliance trail recorded in Audit_Logs.</small>
+                    </div>
+
+                    <div class="alert alert-enterprise-info py-2 px-3 small mb-4">
+                        <i class="bi bi-info-circle text-primary me-1"></i>
+                        <strong>Regulatory Compliance Notice:</strong> Submitting adjudication binds your administrator credentials and timestamp to the permanent audit ledger.
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary py-2 fw-semibold shadow-sm" data-confirm="Submit official compliance adjudication on Alert #{{ alert.alert_id }}?">
+                            <i class="bi bi-check2-circle me-1"></i> Commit Adjudication Decision
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

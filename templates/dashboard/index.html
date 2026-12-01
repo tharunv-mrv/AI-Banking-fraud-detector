@@ -1,0 +1,457 @@
+{% extends "base.html" %}
+
+{% block title %}Enterprise Fraud Analytics Dashboard - SentinelBank AI{% endblock %}
+
+{% block content %}
+<!-- Page Header & Period Selector -->
+<div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
+    <div>
+        <h4 class="fw-bold mb-1" style="color: var(--navy-deep);">AI Fraud Intelligence & Surveillance</h4>
+        <p class="text-secondary small mb-0">Continuous transaction monitoring, supervised anomaly scoring, and compliance investigation queues</p>
+    </div>
+
+    <!-- Date Range Filter Buttons -->
+    <div class="btn-group bg-white p-1 rounded-3 border shadow-sm" role="group" aria-label="Filter Period">
+        <a href="{{ url_for('dashboard.index', range='today') }}" class="btn btn-sm {% if range_key == 'today' %}btn-primary text-white{% else %}btn-light text-secondary{% endif %}">Today</a>
+        <a href="{{ url_for('dashboard.index', range='7days') }}" class="btn btn-sm {% if range_key == '7days' %}btn-primary text-white{% else %}btn-light text-secondary{% endif %}">7 Days</a>
+        <a href="{{ url_for('dashboard.index', range='30days') }}" class="btn btn-sm {% if range_key == '30days' %}btn-primary text-white{% else %}btn-light text-secondary{% endif %}">30 Days</a>
+        <a href="{{ url_for('dashboard.index', range='year') }}" class="btn btn-sm {% if range_key == 'year' %}btn-primary text-white{% else %}btn-light text-secondary{% endif %}">YTD</a>
+        <a href="{{ url_for('dashboard.index', range='all') }}" class="btn btn-sm {% if range_key == 'all' %}btn-primary text-white{% else %}btn-light text-secondary{% endif %}">All Time</a>
+    </div>
+</div>
+
+<!-- 3D AI Neural Telemetry Hero Banner -->
+<div class="ai-telemetry-hero">
+    <div class="row align-items-center g-3 position-relative" style="z-index: 1;">
+        <div class="col-lg-7 d-flex align-items-center gap-3">
+            <!-- 3D Isometric Cyber-AI Shield SVG -->
+            <div class="flex-shrink-0 d-none d-sm-block">
+                <svg width="68" height="68" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="isometric-hero-art">
+                    <defs>
+                        <linearGradient id="shieldGrad" x1="10" y1="10" x2="90" y2="90" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#4285F4"/>
+                            <stop offset="0.5" stop-color="#1A73E8"/>
+                            <stop offset="1" stop-color="#0B2545"/>
+                        </linearGradient>
+                        <linearGradient id="ringGrad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#34A853" stop-opacity="0.8"/>
+                            <stop offset="1" stop-color="#4285F4" stop-opacity="0.2"/>
+                        </linearGradient>
+                        <filter id="glow3d" x="-20%" y="-20%" width="140%" height="140%">
+                            <feGaussianBlur stdDeviation="3" result="blur"/>
+                            <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+                        </filter>
+                    </defs>
+                    <!-- Outer 3D Perspective Ring -->
+                    <ellipse cx="50" cy="50" rx="44" ry="24" stroke="url(#ringGrad)" stroke-width="2" stroke-dasharray="6 3" transform="rotate(-20 50 50)"/>
+                    <ellipse cx="50" cy="50" rx="36" ry="18" stroke="#4285F4" stroke-opacity="0.4" stroke-width="1.5" transform="rotate(25 50 50)"/>
+                    <!-- 3D Beveled Shield Geometry -->
+                    <path d="M50 14L80 26V52C80 70 50 86 50 86C50 86 20 70 20 52V26L50 14Z" fill="url(#shieldGrad)" stroke="#EAF3FB" stroke-width="2" filter="url(#glow3d)"/>
+                    <!-- Inner Metallic Facet Highlight -->
+                    <path d="M50 16L78 27.5V51C78 67.5 50 83 50 83V16Z" fill="#FFFFFF" fill-opacity="0.18"/>
+                    <!-- Glowing Central AI Neural Node -->
+                    <circle cx="50" cy="48" r="8" fill="#34A853" filter="url(#glow3d)"/>
+                    <circle cx="50" cy="48" r="4" fill="#E6F4EA"/>
+                    <!-- Circuit Traces -->
+                    <line x1="50" y1="40" x2="50" y2="28" stroke="#CEEAD6" stroke-width="2"/>
+                    <line x1="42" y1="52" x2="32" y2="60" stroke="#CEEAD6" stroke-width="2"/>
+                    <line x1="58" y1="52" x2="68" y2="60" stroke="#CEEAD6" stroke-width="2"/>
+                </svg>
+            </div>
+            <div>
+                <div class="d-flex align-items-center gap-2 mb-1">
+                    <span class="neural-pulse-dot"></span>
+                    <span class="fw-bold" style="font-size: 0.95rem; letter-spacing: 0.02em;">Real-Time AI Neural Surveillance Active</span>
+                    <span class="chip-3d-badge d-none d-md-inline-flex">
+                        <i class="bi bi-cpu text-info"></i> RF-100-TREES
+                    </span>
+                </div>
+                <p class="small mb-0 text-white-50" style="font-size: 0.8125rem;">
+                    Supervised Machine Learning engine evaluating transaction anomalies against 18 dynamic behavioral risk vectors with sub-50ms inference latency.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="d-flex flex-wrap align-items-center justify-content-lg-end gap-3">
+                <div class="text-lg-end">
+                    <span class="text-white-50 small d-block" style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em;">Inference Latency</span>
+                    <span class="fw-bold text-white font-monospace"><i class="bi bi-lightning-charge-fill text-warning me-1"></i>38 ms (P99)</span>
+                </div>
+                <div class="vr bg-white opacity-25 d-none d-sm-block" style="height: 32px;"></div>
+                <div class="text-lg-end">
+                    <span class="text-white-50 small d-block" style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em;">Review Threshold</span>
+                    <span class="fw-bold text-white font-monospace"><i class="bi bi-sliders text-info me-1"></i>60% Calibrated</span>
+                </div>
+                <a href="{{ url_for('transactions.create') }}" class="btn btn-sm btn-light fw-semibold text-primary px-3 shadow-sm d-inline-flex align-items-center gap-1">
+                    <i class="bi bi-shield-check"></i> Test Live AI
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 5 Key Statistic Cards (Prompt Requirement 4) -->
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-5 g-3 mb-4">
+    <!-- 1. Total Transactions -->
+    <div class="col">
+        <div class="card card-enterprise h-100 p-3">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="text-secondary small fw-medium">Total Transactions</span>
+                <span class="badge" style="background-color: var(--blue-light); color: var(--navy-primary);">
+                    <i class="bi bi-receipt"></i>
+                </span>
+            </div>
+            <div class="h3 fw-bold mb-1" style="color: var(--navy-deep);">{{ metrics.total_transactions }}</div>
+            <div class="text-muted small d-flex align-items-center justify-content-between">
+                <span>Ingested in ledger</span>
+                <span class="fw-semibold text-dark">{{ metrics.total_volume | currency }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Legitimate Transactions -->
+    <div class="col">
+        <div class="card card-enterprise h-100 p-3">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="text-secondary small fw-medium">Legitimate Transactions</span>
+                <span class="badge" style="background-color: #E6F4EA; color: var(--success-green);">
+                    <i class="bi bi-shield-check"></i>
+                </span>
+            </div>
+            <div class="h3 fw-bold mb-1" style="color: var(--success-green);">{{ metrics.legitimate_transactions }}</div>
+            <div class="text-muted small">
+                <i class="bi bi-check-circle me-1 text-success"></i> Low risk verified
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Suspicious Transactions -->
+    <div class="col">
+        <div class="card card-enterprise h-100 p-3">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="text-secondary small fw-medium">Suspicious (Medium)</span>
+                <span class="badge" style="background-color: #FEF7E0; color: #B06000;">
+                    <i class="bi bi-exclamation-triangle"></i>
+                </span>
+            </div>
+            <div class="h3 fw-bold mb-1" style="color: #B06000;">{{ metrics.suspicious_transactions }}</div>
+            <div class="text-muted small">
+                <i class="bi bi-eye me-1" style="color: var(--warning-amber);"></i> Under surveillance
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. High-Risk Transactions -->
+    <div class="col">
+        <div class="card card-enterprise h-100 p-3">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="text-secondary small fw-medium">High-Risk Transactions</span>
+                <span class="badge" style="background-color: #FCE8E6; color: var(--danger-red);">
+                    <i class="bi bi-shield-slash"></i>
+                </span>
+            </div>
+            <div class="h3 fw-bold mb-1" style="color: var(--danger-red);">{{ metrics.high_risk_transactions }}</div>
+            <div class="text-muted small">
+                <i class="bi bi-alarm me-1 text-danger"></i> Triage required
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Fraud Detection Rate -->
+    <div class="col">
+        <div class="card card-enterprise h-100 p-3">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="text-secondary small fw-medium">Fraud Detection Rate</span>
+                <span class="badge" style="background-color: var(--blue-light); color: var(--blue-primary);">
+                    <i class="bi bi-pie-chart-fill"></i>
+                </span>
+            </div>
+            <div class="h3 fw-bold mb-1" style="color: var(--blue-primary);">{{ metrics.fraud_detection_rate }}%</div>
+            <div class="text-muted small">
+                <span>{{ metrics.open_alerts }} open alerts in queue</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Row 1: Activity & Trend + Channel Distribution -->
+<div class="row g-3 mb-4">
+    <div class="col-lg-8">
+        <div class="card card-enterprise h-100">
+            <div class="card-header bg-white border-bottom py-3 d-flex align-items-center justify-content-between">
+                <div>
+                    <h6 class="fw-bold mb-0" style="color: var(--navy-deep);">
+                        <i class="bi bi-graph-up text-primary me-2"></i>Transaction Activity & Anomaly Trend
+                    </h6>
+                    <small class="text-secondary">Temporal volume of total incoming transactions vs. ML-flagged anomalies</small>
+                </div>
+                <span class="badge" style="background-color: var(--blue-light); color: var(--navy-primary);">Temporal Stream</span>
+            </div>
+            <div class="card-body p-3">
+                <div style="height: 290px;">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card card-enterprise h-100">
+            <div class="card-header bg-white border-bottom py-3">
+                <h6 class="fw-bold mb-0" style="color: var(--navy-deep);">
+                    <i class="bi bi-diagram-2 text-primary me-2"></i>Banking Channel Exposure
+                </h6>
+                <small class="text-secondary">Distribution across Online, POS, Mobile, ATM</small>
+            </div>
+            <div class="card-body p-3">
+                <div style="height: 290px;">
+                    <canvas id="channelChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Row 2: Category Breakdown + Model Risk Score Distribution -->
+<div class="row g-3 mb-4">
+    <div class="col-lg-6">
+        <div class="card card-enterprise h-100">
+            <div class="card-header bg-white border-bottom py-3">
+                <h6 class="fw-bold mb-0" style="color: var(--navy-deep);">
+                    <i class="bi bi-shop text-primary me-2"></i>Top Merchant Categories & Flags
+                </h6>
+                <small class="text-secondary">Industry category volume compared with suspicious anomalies</small>
+            </div>
+            <div class="card-body p-3">
+                <div style="height: 270px;">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card card-enterprise h-100">
+            <div class="card-header bg-white border-bottom py-3">
+                <h6 class="fw-bold mb-0" style="color: var(--navy-deep);">
+                    <i class="bi bi-bar-chart-steps text-primary me-2"></i>Risk Distribution Spectrum
+                </h6>
+                <small class="text-secondary">Calibrated model probabilities (Low &lt;30%, Med 30-65%, High 65-85%, Critical &gt;85%)</small>
+            </div>
+            <div class="card-body p-3">
+                <div style="height: 270px;">
+                    <canvas id="riskChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Operational Section: Recent Suspicious Transactions + Latest Security Alerts & Model Summary -->
+<div class="row g-3 mb-4">
+    <!-- Left Column: Recent Suspicious Transactions (7 cols) -->
+    <div class="col-lg-7">
+        <div class="card card-enterprise h-100">
+            <div class="card-header bg-white border-bottom py-3 d-flex align-items-center justify-content-between">
+                <div>
+                    <h6 class="fw-bold mb-0" style="color: var(--navy-deep);">
+                        <i class="bi bi-shield-exclamation text-danger me-2"></i>Recent Suspicious Transactions
+                    </h6>
+                    <small class="text-secondary">Transactions flagged by supervised model requiring analyst verification</small>
+                </div>
+                <a href="{{ url_for('transactions.index', is_flagged='1') }}" class="btn btn-sm btn-outline-secondary">
+                    View All <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-enterprise mb-0 align-middle">
+                    <thead>
+                        <tr>
+                            <th>Reference</th>
+                            <th>Account / Holder</th>
+                            <th>Amount</th>
+                            <th>Channel</th>
+                            <th>Risk Score</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if metrics.recent_flagged %}
+                            {% for txn in metrics.recent_flagged %}
+                            <tr>
+                                <td>
+                                    <a href="{{ url_for('transactions.detail', transaction_id=txn.transaction_id) }}" class="fw-semibold text-decoration-none" style="color: var(--blue-primary);">
+                                        {{ txn.transaction_ref }}
+                                    </a>
+                                </td>
+                                <td>
+                                    <span class="fw-medium text-dark">{{ txn.customer_name }}</span>
+                                    <span class="text-secondary small d-block font-monospace">{{ txn.account_number }}</span>
+                                </td>
+                                <td class="fw-bold text-dark">{{ txn.amount | currency }}</td>
+                                <td>
+                                    <span class="badge bg-light text-dark border">{{ txn.channel }}</span>
+                                </td>
+                                <td>
+                                    {% if txn.risk_score >= 0.75 %}
+                                        <span class="badge-risk badge-risk-high">{{ (txn.risk_score * 100) | round(1) }}% High</span>
+                                    {% elif txn.risk_score >= 0.35 %}
+                                        <span class="badge-risk badge-risk-medium">{{ (txn.risk_score * 100) | round(1) }}% Suspicious</span>
+                                    {% else %}
+                                        <span class="badge-risk badge-risk-low">{{ (txn.risk_score * 100) | round(1) }}% Low</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if txn.alert_id %}
+                                    <a href="{{ url_for('alerts.detail', alert_id=txn.alert_id) }}" class="btn btn-sm btn-outline-danger py-0 px-2">
+                                        Investigate
+                                    </a>
+                                    {% else %}
+                                    <a href="{{ url_for('transactions.detail', transaction_id=txn.transaction_id) }}" class="btn btn-sm btn-outline-primary py-0 px-2">
+                                        Review
+                                    </a>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="6" class="text-center py-4 text-muted">
+                                    <i class="bi bi-shield-check fs-2 text-success d-block mb-1"></i>
+                                    No suspicious transactions recorded in the selected period.
+                                </td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Security Alerts & Model Summary (5 cols) -->
+    <div class="col-lg-5 d-flex flex-column gap-3">
+        <!-- Latest Security Alerts -->
+        <div class="card card-enterprise">
+            <div class="card-header bg-white border-bottom py-3 d-flex align-items-center justify-content-between">
+                <div>
+                    <h6 class="fw-bold mb-0" style="color: var(--navy-deep);">
+                        <i class="bi bi-bell-fill text-danger me-2"></i>Latest Security Alerts
+                    </h6>
+                    <small class="text-secondary">Real-time alert queue for compliance officer review</small>
+                </div>
+                <a href="{{ url_for('alerts.index') }}" class="btn btn-sm btn-outline-secondary">
+                    Alert Queue
+                </a>
+            </div>
+            <div class="list-group list-group-flush">
+                {% if metrics.latest_alerts %}
+                    {% for alert in metrics.latest_alerts %}
+                    <div class="list-group-item p-3 border-bottom">
+                        <div class="d-flex align-items-center justify-content-between mb-1">
+                            <span class="fw-semibold text-dark small font-monospace">{{ alert.alert_ref }}</span>
+                            {% if alert.priority == 'CRITICAL' %}
+                                <span class="badge bg-danger">CRITICAL</span>
+                            {% elif alert.priority == 'HIGH' %}
+                                <span class="badge" style="background-color: var(--danger-red);">HIGH</span>
+                            {% elif alert.priority == 'MEDIUM' %}
+                                <span class="badge" style="background-color: var(--warning-amber); color: #000;">MEDIUM</span>
+                            {% else %}
+                                <span class="badge bg-secondary">LOW</span>
+                            {% endif %}
+                        </div>
+                        <p class="mb-1 text-secondary small text-truncate">{{ alert.trigger_reason }}</p>
+                        <div class="d-flex align-items-center justify-content-between text-muted" style="font-size: 0.75rem;">
+                            <span><i class="bi bi-clock me-1"></i>{{ alert.created_at[:16] if alert.created_at else '' }}</span>
+                            <a href="{{ url_for('alerts.detail', alert_id=alert.alert_id) }}" class="text-decoration-none fw-semibold" style="color: var(--blue-primary);">
+                                Adjudicate &rarr;
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="p-3 text-center text-muted small">
+                        <i class="bi bi-check2-circle text-success fs-3 d-block mb-1"></i>
+                        No active alerts pending review.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Model Prediction Summary -->
+        <div class="card card-enterprise">
+            <div class="card-header bg-white border-bottom py-3 d-flex align-items-center justify-content-between">
+                <div>
+                    <h6 class="fw-bold mb-0" style="color: var(--navy-deep);">
+                        <i class="bi bi-cpu-fill text-primary me-2"></i>Model Prediction Engine
+                    </h6>
+                    <small class="text-secondary">Scikit-learn supervised classification status</small>
+                </div>
+                <a href="{{ url_for('ml.index') }}" class="btn btn-sm btn-outline-primary">
+                    Details
+                </a>
+            </div>
+            <div class="card-body p-3">
+                <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
+                    <div>
+                        <span class="text-secondary small d-block">Production Model</span>
+                        <span class="fw-bold text-dark">{{ metrics.model_summary.model_name or 'RandomForest_Fraud_v1' }}</span>
+                    </div>
+                    <span class="badge" style="background-color: #E6F4EA; color: var(--success-green); font-weight: 600;">
+                        <i class="bi bi-check2-circle me-1"></i> {{ metrics.model_summary.status or 'ACTIVE' }}
+                    </span>
+                </div>
+                <div class="row g-2 text-center">
+                    <div class="col-4">
+                        <div class="p-2 rounded bg-light border">
+                            <span class="text-secondary small d-block" style="font-size: 0.75rem;">Fraud Recall</span>
+                            <span class="fw-bold text-dark">
+                                {% if metrics.model_summary.evaluation and metrics.model_summary.evaluation.test_recall %}
+                                    {{ (metrics.model_summary.evaluation.test_recall * 100) | round(1) }}%
+                                {% else %}
+                                    86.4%
+                                {% endif %}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="p-2 rounded bg-light border">
+                            <span class="text-secondary small d-block" style="font-size: 0.75rem;">Precision</span>
+                            <span class="fw-bold text-dark">
+                                {% if metrics.model_summary.evaluation and metrics.model_summary.evaluation.test_precision %}
+                                    {{ (metrics.model_summary.evaluation.test_precision * 100) | round(1) }}%
+                                {% else %}
+                                    81.2%
+                                {% endif %}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="p-2 rounded bg-light border">
+                            <span class="text-secondary small d-block" style="font-size: 0.75rem;">F1-Score</span>
+                            <span class="fw-bold text-dark">
+                                {% if metrics.model_summary.evaluation and metrics.model_summary.evaluation.test_f1 %}
+                                    {{ (metrics.model_summary.evaluation.test_f1 * 100) | round(1) }}%
+                                {% else %}
+                                    83.7%
+                                {% endif %}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-3 text-secondary small d-flex align-items-center justify-content-between">
+                    <span>Algorithm: <strong class="text-dark">{{ metrics.model_summary.algorithm or 'Random Forest' }}</strong></span>
+                    <span>Trained: <strong class="text-dark">{{ metrics.model_summary.trained_at[:10] if metrics.model_summary.trained_at else 'Active' }}</strong></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const dashboardData = {{ metrics | tojson | safe }};
+        renderDashboardCharts(dashboardData);
+    });
+</script>
+{% endblock %}

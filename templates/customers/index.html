@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+{% block title %}Customer Directory & KYC - SentinelBank AI{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
+    <div>
+        <h4 class="fw-bold mb-1" style="color: var(--navy-deep);">Customer Profiles &amp; KYC Directory</h4>
+        <p class="text-secondary small mb-0">Entity identity records, compliance risk tiering, and active bank account linkages</p>
+    </div>
+    <a href="{{ url_for('customers.create') }}" class="btn btn-primary btn-sm px-3 shadow-sm">
+        <i class="bi bi-person-plus me-1"></i> Register New Customer
+    </a>
+</div>
+
+<!-- Search & Filter Card -->
+<div class="card card-enterprise mb-4">
+    <div class="card-body p-3">
+        <form method="GET" class="row g-2 align-items-center">
+            <div class="col-md-5">
+                <label class="form-label text-secondary small fw-medium mb-1">Search Identifier</label>
+                <div class="input-group input-group-sm">
+                    <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+                    <input type="text" class="form-control border-start-0" name="search" value="{{ search or '' }}" placeholder="Name, email, phone, or UID...">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label text-secondary small fw-medium mb-1">KYC Status</label>
+                <select name="kyc_status" class="form-select form-select-sm">
+                    <option value="">All KYC Statuses</option>
+                    <option value="VERIFIED" {% if kyc_status == 'VERIFIED' %}selected{% endif %}>VERIFIED (Fully Compliant)</option>
+                    <option value="PENDING" {% if kyc_status == 'PENDING' %}selected{% endif %}>PENDING (Documentation In Review)</option>
+                    <option value="REJECTED" {% if kyc_status == 'REJECTED' %}selected{% endif %}>REJECTED (Non-Compliant)</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label text-secondary small fw-medium mb-1">Risk Profile</label>
+                <select name="risk_rating" class="form-select form-select-sm">
+                    <option value="">All Risk Ratings</option>
+                    <option value="LOW" {% if risk_rating == 'LOW' %}selected{% endif %}>Low Risk</option>
+                    <option value="MEDIUM" {% if risk_rating == 'MEDIUM' %}selected{% endif %}>Medium Risk</option>
+                    <option value="HIGH" {% if risk_rating == 'HIGH' %}selected{% endif %}>High Risk</option>
+                </select>
+            </div>
+            <div class="col-md-2 d-flex gap-2 pt-3">
+                <button type="submit" class="btn btn-sm btn-primary w-100">Filter</button>
+                <a href="{{ url_for('customers.index') }}" class="btn btn-sm btn-outline-secondary" title="Reset Filters">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Customers Table -->
+<div class="card card-enterprise mb-4">
+    <div class="table-responsive">
+        <table class="table table-enterprise mb-0 align-middle">
+            <thead>
+                <tr>
+                    <th>Customer Name</th>
+                    <th>Email &amp; Phone</th>
+                    <th>Jurisdiction</th>
+                    <th>KYC Status</th>
+                    <th>Risk Rating</th>
+                    <th>Linked Accounts</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if pagination.items %}
+                    {% for cust in pagination.items %}
+                    <tr>
+                        <td>
+                            <a href="{{ url_for('customers.detail', customer_id=cust.customer_id) }}" class="fw-bold text-decoration-none" style="color: var(--blue-primary);">
+                                {{ cust.full_name }}
+                            </a>
+                            <span class="text-secondary small d-block font-monospace" style="font-size:0.75rem;">UID: {{ cust.customer_uid[:14] }}...</span>
+                        </td>
+                        <td>
+                            <span class="text-dark small d-block">{{ cust.email }}</span>
+                            <span class="text-secondary small">{{ cust.phone }}</span>
+                        </td>
+                        <td class="text-secondary small">{{ cust.city }}, {{ cust.state }}</td>
+                        <td>
+                            {% if cust.kyc_status == 'VERIFIED' %}
+                                <span class="badge" style="background-color: #E6F4EA; color: var(--success-green); border: 1px solid rgba(24,128,56,0.3); font-weight:600;">
+                                    <i class="bi bi-patch-check-fill me-1"></i> VERIFIED
+                                </span>
+                            {% elif cust.kyc_status == 'PENDING' %}
+                                <span class="badge" style="background-color: #FEF7E0; color: #B06000; border: 1px solid rgba(249,171,0,0.3); font-weight:600;">
+                                    <i class="bi bi-hourglass-split me-1"></i> PENDING
+                                </span>
+                            {% else %}
+                                <span class="badge" style="background-color: #FCE8E6; color: var(--danger-red); border: 1px solid rgba(217,48,37,0.3); font-weight:600;">
+                                    <i class="bi bi-x-circle me-1"></i> REJECTED
+                                </span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if cust.risk_rating == 'HIGH' %}
+                                <span class="badge-risk badge-risk-high">HIGH RISK</span>
+                            {% elif cust.risk_rating == 'MEDIUM' %}
+                                <span class="badge-risk badge-risk-medium">MEDIUM</span>
+                            {% else %}
+                                <span class="badge-risk badge-risk-low">LOW</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <span class="badge" style="background-color: var(--blue-light); color: var(--navy-primary); font-weight: 500;">
+                                {{ cust.accounts | length }} Account(s)
+                            </span>
+                        </td>
+                        <td class="text-end">
+                            <div class="btn-group btn-group-sm">
+                                <a href="{{ url_for('customers.detail', customer_id=cust.customer_id) }}" class="btn btn-sm btn-outline-primary py-1 px-2" title="Inspect Profile">
+                                    <i class="bi bi-eye me-1"></i> Dossier
+                                </a>
+                                <a href="{{ url_for('customers.edit', customer_id=cust.customer_id) }}" class="btn btn-sm btn-outline-secondary py-1 px-2" title="Edit Customer">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center py-5 text-muted">
+                            <i class="bi bi-people fs-2 text-secondary d-block mb-2"></i>
+                            No customer records found matching the query.
+                        </td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    {% if pagination.pages > 1 %}
+    <div class="card-footer bg-white border-top d-flex align-items-center justify-content-between py-3 px-4">
+        <span class="text-secondary small">Showing page {{ pagination.page }} of {{ pagination.pages }} ({{ pagination.total }} total customers)</span>
+        <ul class="pagination pagination-sm mb-0">
+            {% if pagination.has_prev %}
+            <li class="page-item"><a class="page-link" href="{{ url_for('customers.index', page=pagination.prev_num, search=search, kyc_status=kyc_status, risk_rating=risk_rating) }}">&laquo; Previous</a></li>
+            {% endif %}
+            <li class="page-item active"><span class="page-link">{{ pagination.page }}</span></li>
+            {% if pagination.has_next %}
+            <li class="page-item"><a class="page-link" href="{{ url_for('customers.index', page=pagination.next_num, search=search, kyc_status=kyc_status, risk_rating=risk_rating) }}">Next &raquo;</a></li>
+            {% endif %}
+        </ul>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

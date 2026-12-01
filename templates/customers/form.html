@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}{% if customer %}Edit Customer Profile - {{ customer.full_name }}{% else %}Register Customer - SentinelBank AI{% endif %}{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb & Header -->
+<div class="d-flex align-items-center justify-content-between mb-4">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-1 small">
+                <li class="breadcrumb-item"><a href="{{ url_for('customers.index') }}" class="text-decoration-none" style="color: var(--blue-primary);">Customers</a></li>
+                <li class="breadcrumb-item active text-secondary">{% if customer %}Edit Profile{% else %}Register Customer{% endif %}</li>
+            </ol>
+        </nav>
+        <h4 class="fw-bold mb-0" style="color: var(--navy-deep);">{% if customer %}Edit Customer KYC Profile{% else %}Register New Demo Customer{% endif %}</h4>
+        <p class="text-secondary small mb-0">Demographic details and assigned compliance risk assessment</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card card-enterprise mb-4">
+            <div class="card-header bg-white border-bottom py-3">
+                <h6 class="fw-bold mb-0" style="color: var(--navy-deep);">
+                    <i class="bi bi-person-lines-fill text-primary me-2"></i>Customer Information
+                </h6>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST">
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label text-secondary small fw-medium">First Name *</label>
+                            <input type="text" class="form-control" name="first_name" value="{{ form_data.first_name or (customer.first_name if customer else '') }}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-secondary small fw-medium">Last Name *</label>
+                            <input type="text" class="form-control" name="last_name" value="{{ form_data.last_name or (customer.last_name if customer else '') }}" required>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label text-secondary small fw-medium">Email Address *</label>
+                            <input type="email" class="form-control" name="email" value="{{ form_data.email or (customer.email if customer else '') }}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-secondary small fw-medium">Phone Number *</label>
+                            <input type="text" class="form-control" name="phone" value="{{ form_data.phone or (customer.phone if customer else '') }}" placeholder="+1-555-0100" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-secondary small fw-medium">Street Address</label>
+                        <input type="text" class="form-control" name="address" value="{{ form_data.address or (customer.address if customer else '') }}">
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-5">
+                            <label class="form-label text-secondary small fw-medium">City</label>
+                            <input type="text" class="form-control" name="city" value="{{ form_data.city or (customer.city if customer else '') }}">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label text-secondary small fw-medium">State / Region</label>
+                            <input type="text" class="form-control" name="state" value="{{ form_data.state or (customer.state if customer else '') }}">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label text-secondary small fw-medium">Postal Code</label>
+                            <input type="text" class="form-control" name="postal_code" value="{{ form_data.postal_code or (customer.postal_code if customer else '') }}">
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label text-secondary small fw-medium">KYC Compliance Verification Status</label>
+                            {% set current_kyc = form_data.kyc_status or (customer.kyc_status if customer else 'VERIFIED') %}
+                            <select name="kyc_status" class="form-select">
+                                <option value="VERIFIED" {% if current_kyc == 'VERIFIED' %}selected{% endif %}>VERIFIED</option>
+                                <option value="PENDING" {% if current_kyc == 'PENDING' %}selected{% endif %}>PENDING</option>
+                                <option value="REJECTED" {% if current_kyc == 'REJECTED' %}selected{% endif %}>REJECTED</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-secondary small fw-medium">Assigned Risk Profile Rating</label>
+                            {% set current_risk = form_data.risk_rating or (customer.risk_rating if customer else 'LOW') %}
+                            <select name="risk_rating" class="form-select">
+                                <option value="LOW" {% if current_risk == 'LOW' %}selected{% endif %}>LOW</option>
+                                <option value="MEDIUM" {% if current_risk == 'MEDIUM' %}selected{% endif %}>MEDIUM</option>
+                                <option value="HIGH" {% if current_risk == 'HIGH' %}selected{% endif %}>HIGH</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 pt-2 border-top">
+                        <a href="{{ url_for('customers.index') }}" class="btn btn-outline-secondary px-3">Cancel</a>
+                        <button type="submit" class="btn btn-primary px-4 shadow-sm">
+                            <i class="bi bi-check2-circle me-1"></i> Save Customer Record
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

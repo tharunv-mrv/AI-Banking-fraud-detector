@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Operator Profile - SentinelBank AI{% endblock %}
+
+{% block content %}
+<div class="page-title-bar">
+    <div>
+        <h4 class="page-title">Operator Profile & Security Settings</h4>
+        <p class="page-subtitle">Manage administrative credentials, security roles, and session access</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card-enterprise">
+            <div class="card-header-enterprise">
+                <h6><i class="bi bi-person-badge"></i> Account Credentials</h6>
+                <span class="badge-risk badge-primary-soft">{{ admin.role | upper }}</span>
+            </div>
+            <div class="card-body-enterprise">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary">Username</label>
+                        <input type="text" class="form-control bg-light" value="{{ admin.username }}" disabled>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary">Corporate Email</label>
+                        <input type="email" class="form-control bg-light" value="{{ admin.email }}" disabled>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary">Assigned Security Role</label>
+                        <input type="text" class="form-control bg-light" value="{{ admin.role }}" disabled>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary">Full Display Name *</label>
+                        <input type="text" class="form-control" name="full_name" value="{{ admin.full_name }}" required>
+                    </div>
+
+                    <hr class="my-4">
+                    <h6 class="fw-bold mb-3" style="color: var(--deep-blue);"><i class="bi bi-key me-1"></i> Change Access Password</h6>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary">New Password (leave empty to keep current)</label>
+                        <input type="password" class="form-control" name="new_password" placeholder="••••••••">
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label small fw-semibold text-secondary">Confirm New Password</label>
+                        <input type="password" class="form-control" name="confirm_password" placeholder="••••••••">
+                    </div>
+
+                    <div class="text-end">
+                        <button type="submit" class="btn-enterprise-primary">
+                            <i class="bi bi-save"></i> Save Profile Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card-enterprise">
+            <div class="card-header-enterprise">
+                <h6><i class="bi bi-shield-lock"></i> Session & Security Details</h6>
+            </div>
+            <div class="card-body-enterprise">
+                <ul class="list-group list-group-flush small">
+                    <li class="list-group-item d-flex justify-content-between px-0">
+                        <span class="text-secondary">Account Status:</span>
+                        <span class="badge-risk badge-low-risk">ACTIVE OPERATOR</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between px-0">
+                        <span class="text-secondary">Password Hash Protocol:</span>
+                        <code class="text-dark">Werkzeug SHA-256 (Scrypt/Pbkdf2)</code>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between px-0">
+                        <span class="text-secondary">Session Cookie:</span>
+                        <span>HttpOnly, SameSite=Lax</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between px-0">
+                        <span class="text-secondary">Last Login Time:</span>
+                        <span>{{ admin.last_login | datetime_format if admin.last_login else 'Current Active Session' }}</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between px-0">
+                        <span class="text-secondary">Account Registered:</span>
+                        <span>{{ admin.created_at | datetime_format }}</span>
+                    </li>
+                </ul>
+
+                <div class="callout-banking mt-4">
+                    <i class="bi bi-info-circle me-1"></i>
+                    All operator session actions and alert adjudications are permanently stamped with your username in the immutable <strong>Audit_Logs</strong> database table.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

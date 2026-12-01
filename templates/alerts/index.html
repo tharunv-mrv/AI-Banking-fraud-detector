@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+
+{% block title %}Alerts & Investigation Queue - SentinelBank AI{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
+    <div>
+        <h4 class="fw-bold mb-1" style="color: var(--navy-deep);">Fraud Alerts &amp; Case Investigations</h4>
+        <p class="text-secondary small mb-0">Prioritized triage queue for compliance officers, fraud analysts, and regulatory audit</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{{ url_for('transactions.index', is_flagged='1') }}" class="btn btn-outline-danger btn-sm">
+            <i class="bi bi-shield-slash me-1"></i> View Flagged Ledger
+        </a>
+    </div>
+</div>
+
+<!-- Alert Status Overview Mini-Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <a href="{{ url_for('alerts.index', status='OPEN') }}" class="text-decoration-none">
+            <div class="card card-enterprise p-3 h-100 {% if status == 'OPEN' %}border-primary{% endif %}">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <span class="text-secondary small fw-medium">New Alerts</span>
+                    <span class="badge" style="background-color: #FCE8E6; color: var(--danger-red);">
+                        <i class="bi bi-bell-fill"></i>
+                    </span>
+                </div>
+                <div class="h3 fw-bold mb-0" style="color: var(--danger-red);">Unreviewed</div>
+                <small class="text-secondary">Requires initial triage</small>
+            </div>
+        </a>
+    </div>
+    <div class="col-6 col-md-3">
+        <a href="{{ url_for('alerts.index', status='UNDER_REVIEW') }}" class="text-decoration-none">
+            <div class="card card-enterprise p-3 h-100 {% if status == 'UNDER_REVIEW' %}border-primary{% endif %}">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <span class="text-secondary small fw-medium">Pending Investigations</span>
+                    <span class="badge" style="background-color: #FEF7E0; color: #B06000;">
+                        <i class="bi bi-search"></i>
+                    </span>
+                </div>
+                <div class="h3 fw-bold mb-0" style="color: #B06000;">In Progress</div>
+                <small class="text-secondary">Awaiting documentation</small>
+            </div>
+        </a>
+    </div>
+    <div class="col-6 col-md-3">
+        <a href="{{ url_for('alerts.index', status='CONFIRMED_FRAUD') }}" class="text-decoration-none">
+            <div class="card card-enterprise p-3 h-100 {% if status == 'CONFIRMED_FRAUD' %}border-primary{% endif %}">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <span class="text-secondary small fw-medium">Confirmed Fraud</span>
+                    <span class="badge bg-danger text-white">
+                        <i class="bi bi-shield-x"></i>
+                    </span>
+                </div>
+                <div class="h3 fw-bold mb-0 text-danger">Actioned</div>
+                <small class="text-secondary">Account secured</small>
+            </div>
+        </a>
+    </div>
+    <div class="col-6 col-md-3">
+        <a href="{{ url_for('alerts.index', status='FALSE_POSITIVE') }}" class="text-decoration-none">
+            <div class="card card-enterprise p-3 h-100 {% if status == 'FALSE_POSITIVE' %}border-primary{% endif %}">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <span class="text-secondary small fw-medium">False Positives</span>
+                    <span class="badge" style="background-color: #E6F4EA; color: var(--success-green);">
+                        <i class="bi bi-check2-circle"></i>
+                    </span>
+                </div>
+                <div class="h3 fw-bold mb-0 text-success">Cleared</div>
+                <small class="text-secondary">Verified legitimate</small>
+            </div>
+        </a>
+    </div>
+</div>
+
+<!-- Filters Card -->
+<div class="card card-enterprise mb-4">
+    <div class="card-body p-3">
+        <form method="GET" class="row g-2 align-items-center">
+            <div class="col-md-3">
+                <label class="form-label text-secondary small fw-medium mb-1">Investigation Status</label>
+                <select name="status" class="form-select form-select-sm">
+                    <option value="">All Alert Statuses</option>
+                    <option value="OPEN" {% if status == 'OPEN' %}selected{% endif %}>OPEN (Unreviewed)</option>
+                    <option value="UNDER_REVIEW" {% if status == 'UNDER_REVIEW' %}selected{% endif %}>UNDER REVIEW</option>
+                    <option value="CONFIRMED_FRAUD" {% if status == 'CONFIRMED_FRAUD' %}selected{% endif %}>CONFIRMED FRAUD</option>
+                    <option value="FALSE_POSITIVE" {% if status == 'FALSE_POSITIVE' %}selected{% endif %}>FALSE POSITIVE</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label text-secondary small fw-medium mb-1">Priority Tier</label>
+                <select name="priority" class="form-select form-select-sm">
+                    <option value="">All Priorities</option>
+                    <option value="CRITICAL" {% if priority == 'CRITICAL' %}selected{% endif %}>CRITICAL (Score &ge; 85%)</option>
+                    <option value="HIGH" {% if priority == 'HIGH' %}selected{% endif %}>HIGH (Score &ge; 75%)</option>
+                    <option value="MEDIUM" {% if priority == 'MEDIUM' %}selected{% endif %}>MEDIUM (Score &ge; 50%)</option>
+                    <option value="LOW" {% if priority == 'LOW' %}selected{% endif %}>LOW</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label text-secondary small fw-medium mb-1">Date Created</label>
+                <div class="d-flex gap-1">
+                    <input type="date" class="form-control form-control-sm" name="start_date" value="{{ start_date or '' }}" title="Start Date">
+                    <input type="date" class="form-control form-control-sm" name="end_date" value="{{ end_date or '' }}" title="End Date">
+                    <button type="submit" class="btn btn-sm btn-primary px-3">Filter</button>
+                    <a href="{{ url_for('alerts.index') }}" class="btn btn-sm btn-outline-secondary" title="Reset Filters">
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-2 text-end pt-3">
+                <span class="badge" style="background-color: var(--blue-light); color: var(--navy-primary);">
+                    Total: {{ pagination.total }} Cases
+                </span>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Alerts Table -->
+<div class="card card-enterprise mb-4">
+    <div class="table-responsive">
+        <table class="table table-enterprise mb-0 align-middle">
+            <thead>
+                <tr>
+                    <th>Alert Reference</th>
+                    <th>Transaction Ref</th>
+                    <th>Account Holder</th>
+                    <th>Amount</th>
+                    <th>Risk Score</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Logged Timestamp</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if pagination.items %}
+                    {% for a in pagination.items %}
+                    {% set txn = a.transaction %}
+                    {% set fa = a.fraud_analysis %}
+                    <tr>
+                        <td class="fw-bold font-monospace text-dark">
+                            #{{ a.alert_id }}
+                        </td>
+                        <td>
+                            <a href="{{ url_for('transactions.detail', transaction_id=txn.transaction_id) }}" class="font-monospace text-decoration-none fw-semibold" style="color: var(--blue-primary);">
+                                {{ txn.transaction_ref }}
+                            </a>
+                        </td>
+                        <td>
+                            <div class="fw-medium text-dark">{{ txn.account.customer.full_name }}</div>
+                            <span class="text-secondary small font-monospace">{{ txn.account.account_number }}</span>
+                        </td>
+                        <td class="fw-bold text-dark">{{ txn.amount | currency }}</td>
+                        <td>
+                            {% if fa %}
+                                {% if fa.risk_score >= 0.75 %}
+                                    <span class="badge-risk badge-risk-high">{{ (fa.risk_score * 100) | round(1) }}%</span>
+                                {% elif fa.risk_score >= 0.35 %}
+                                    <span class="badge-risk badge-risk-medium">{{ (fa.risk_score * 100) | round(1) }}%</span>
+                                {% else %}
+                                    <span class="badge-risk badge-risk-low">{{ (fa.risk_score * 100) | round(1) }}%</span>
+                                {% endif %}
+                            {% else %}
+                                <span class="badge bg-secondary">N/A</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if a.priority == 'CRITICAL' %}
+                                <span class="badge bg-danger">CRITICAL</span>
+                            {% elif a.priority == 'HIGH' %}
+                                <span class="badge" style="background-color: var(--danger-red);">HIGH</span>
+                            {% elif a.priority == 'MEDIUM' %}
+                                <span class="badge" style="background-color: var(--warning-amber); color: #000;">MEDIUM</span>
+                            {% else %}
+                                <span class="badge bg-light text-dark border">LOW</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if a.status == 'OPEN' %}
+                                <span class="badge" style="background-color: #FCE8E6; color: var(--danger-red); border: 1px solid rgba(217,48,37,0.3); font-weight:600;">OPEN</span>
+                            {% elif a.status == 'UNDER_REVIEW' %}
+                                <span class="badge" style="background-color: #FEF7E0; color: #B06000; border: 1px solid rgba(249,171,0,0.3); font-weight:600;">UNDER REVIEW</span>
+                            {% elif a.status == 'CONFIRMED_FRAUD' %}
+                                <span class="badge bg-danger">CONFIRMED FRAUD</span>
+                            {% else %}
+                                <span class="badge" style="background-color: #E6F4EA; color: var(--success-green); border: 1px solid rgba(24,128,56,0.3); font-weight:600;">FALSE POSITIVE</span>
+                            {% endif %}
+                        </td>
+                        <td class="small text-secondary">{{ a.created_at | datetime_format }}</td>
+                        <td class="text-end">
+                            <a href="{{ url_for('alerts.detail', alert_id=a.alert_id) }}" class="btn btn-sm btn-primary py-1 px-3 shadow-sm">
+                                <i class="bi bi-shield-check me-1"></i> Investigate
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="9" class="text-center py-5 text-muted">
+                            <i class="bi bi-check2-circle fs-2 text-success d-block mb-2"></i>
+                            <p class="fw-medium text-dark mb-1">Queue is clear.</p>
+                            <span class="small text-secondary">No alerts found matching the specified filters.</span>
+                        </td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    {% if pagination.pages > 1 %}
+    <div class="card-footer bg-white border-top d-flex align-items-center justify-content-between py-3 px-4">
+        <span class="text-secondary small">Showing page {{ pagination.page }} of {{ pagination.pages }} ({{ pagination.total }} alerts)</span>
+        <ul class="pagination pagination-sm mb-0">
+            {% if pagination.has_prev %}
+            <li class="page-item"><a class="page-link" href="{{ url_for('alerts.index', page=pagination.prev_num, status=status, priority=priority, start_date=start_date, end_date=end_date) }}">&laquo; Previous</a></li>
+            {% endif %}
+            <li class="page-item active"><span class="page-link">{{ pagination.page }}</span></li>
+            {% if pagination.has_next %}
+            <li class="page-item"><a class="page-link" href="{{ url_for('alerts.index', page=pagination.next_num, status=status, priority=priority, start_date=start_date, end_date=end_date) }}">Next &raquo;</a></li>
+            {% endif %}
+        </ul>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

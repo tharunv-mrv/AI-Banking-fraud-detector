@@ -1,0 +1,832 @@
+/* =====================================================================
+   SentinelBank AI - Enterprise Banking Fraud Monitoring Platform
+   Visual Design System inspired by Google Enterprise & Top Financial Institutions
+   Color Palette:
+   - Primary Navy Blue: #123B5D
+   - Deep Blue: #0B2545
+   - Professional Blue: #4285F4
+   - Light Blue / Tint: #EAF3FB
+   - Background Grey: #F5F7FA
+   - Content White: #FFFFFF
+   - Dark Text: #202124
+   - Secondary Text: #5F6368
+   - Success Green: #188038
+   - Warning Amber: #F9AB00 / #B06000
+   - Fraud Alert Red: #D93025
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap');
+
+:root {
+  --primary-navy: #123B5D;
+  --deep-blue: #0B2545;
+  --pro-blue: #4285F4;
+  --pro-blue-hover: #1A73E8;
+  --light-blue: #EAF3FB;
+  --bg-grey: #F5F7FA;
+  --card-white: #FFFFFF;
+  --border-subtle: #E0E4E8;
+  --border-light: #E8EAED;
+  --text-dark: #202124;
+  --text-secondary: #5F6368;
+  --text-muted: #80868B;
+  --success-green: #188038;
+  --success-bg: #E6F4EA;
+  --success-border: #CEEAD6;
+  --warning-amber: #B06000;
+  --warning-bg: #FEF7E0;
+  --warning-border: #FEEFC3;
+  --fraud-red: #D93025;
+  --fraud-bg: #FCE8E6;
+  --fraud-border: #FAD2CF;
+  --shadow-sm: 0 1px 2px 0 rgba(11, 37, 69, 0.05);
+  --shadow-card: 0 1px 3px 0 rgba(11, 37, 69, 0.08), 0 1px 2px 0 rgba(11, 37, 69, 0.04);
+  --shadow-hover: 0 4px 12px 0 rgba(11, 37, 69, 0.12);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* 3D Elevation & Specular Depth System */
+  --shadow-3d-sm: 0 2px 4px rgba(11, 37, 69, 0.04), 0 1px 2px rgba(11, 37, 69, 0.06);
+  --shadow-3d-card: 0 4px 6px -1px rgba(11, 37, 69, 0.07), 0 2px 4px -2px rgba(11, 37, 69, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --shadow-3d-hover: 0 12px 28px -6px rgba(11, 37, 69, 0.16), 0 8px 12px -4px rgba(11, 37, 69, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --shadow-3d-float: 0 20px 35px -10px rgba(11, 37, 69, 0.22), 0 10px 15px -5px rgba(66, 133, 244, 0.12);
+  --glow-ai-blue: 0 0 20px rgba(66, 133, 244, 0.35);
+  --glow-ai-green: 0 0 18px rgba(24, 128, 56, 0.35);
+  --glow-ai-red: 0 0 18px rgba(217, 48, 37, 0.35);
+}
+
+/* Base Reset & Typography */
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  background-color: var(--bg-grey);
+  color: var(--text-dark);
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--deep-blue);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+a {
+  color: var(--pro-blue);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--pro-blue-hover);
+  text-decoration: none;
+}
+
+/* Enterprise Header (Top Tier) */
+.enterprise-header {
+  background-color: var(--deep-blue);
+  color: #FFFFFF;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0 1.5rem;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+.brand-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: #FFFFFF;
+}
+.brand-wrapper:hover {
+  color: #FFFFFF;
+}
+
+.brand-emblem {
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(135deg, #1E507D 0%, #0B2545 100%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 1.25rem;
+  box-shadow: 0 4px 10px rgba(11, 37, 69, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 0 12px rgba(66, 133, 244, 0.3);
+  position: relative;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.brand-wrapper:hover .brand-emblem {
+  transform: perspective(400px) rotateY(12deg) translateY(-2px) scale(1.05);
+  box-shadow: 0 8px 18px rgba(11, 37, 69, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.7), 0 0 16px rgba(66, 133, 244, 0.5);
+}
+
+.brand-text-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  line-height: 1.2;
+  color: #FFFFFF;
+}
+
+.brand-subtitle {
+  font-size: 0.6875rem; /* 11px */
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #B2C7DE;
+  font-weight: 500;
+}
+
+/* Header Utilities */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 50px;
+  font-size: 0.725rem;
+  font-weight: 500;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #EAF3FB;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.header-badge.status-healthy {
+  background-color: rgba(24, 128, 56, 0.2);
+  color: #CEEAD6;
+  border-color: rgba(24, 128, 56, 0.4);
+}
+
+.header-user-btn {
+  background-color: var(--primary-navy);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  border-radius: 50px;
+  padding: 0.25rem 0.75rem 0.25rem 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.header-user-btn:hover {
+  background-color: #1A4973;
+}
+
+.header-user-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--pro-blue);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+/* Sub-Navigation (Tier 2 Corporate Bar) */
+.enterprise-subnav {
+  background-color: #FFFFFF;
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0 1.5rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+  position: sticky;
+  top: 60px;
+  z-index: 1020;
+}
+
+.subnav-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.subnav-tab-item {
+  position: relative;
+}
+
+.subnav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 0.85rem;
+  color: var(--text-secondary);
+  font-size: 0.835rem;
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s ease;
+  text-decoration: none;
+}
+
+.subnav-link:hover {
+  color: var(--deep-blue);
+  background-color: var(--light-blue);
+}
+
+.subnav-link.active {
+  color: var(--pro-blue);
+  font-weight: 600;
+  border-bottom-color: var(--pro-blue);
+}
+
+.subnav-link .alert-badge {
+  background-color: var(--fraud-red);
+  color: #FFFFFF;
+  font-size: 0.65rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 50px;
+  font-weight: 700;
+}
+
+/* Main Content Container */
+.app-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 3rem 1.5rem;
+}
+
+/* Page Header & Breadcrumbs */
+.page-title-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1.25rem;
+}
+@media (min-width: 768px) {
+  .page-title-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.page-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--deep-blue);
+  margin: 0;
+}
+
+.page-subtitle {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Enterprise Cards with 3D Elevation */
+.card-enterprise {
+  background-color: var(--card-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-3d-card);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+  overflow: hidden;
+  position: relative;
+}
+
+.card-enterprise::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+  pointer-events: none;
+}
+
+.card-enterprise:hover {
+  box-shadow: var(--shadow-3d-hover);
+  border-color: #C5D2E0;
+  transform: translateY(-3px);
+}
+
+.card-header-enterprise {
+  padding: 1rem 1.35rem;
+  background-color: var(--card-white);
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-header-enterprise h5,
+.card-header-enterprise h6 {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--primary-navy);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.card-body-enterprise {
+  padding: 1.35rem;
+}
+
+/* Statistic Metric Cards (Dashboard) with 3D Bevel & Micro-Depth */
+.metric-card-clean {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAFCFE 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.35rem;
+  box-shadow: var(--shadow-3d-card);
+  position: relative;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+  overflow: hidden;
+}
+
+.metric-card-clean::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: transparent;
+  transition: background 0.25s ease;
+}
+
+.metric-card-clean:hover {
+  transform: perspective(600px) translateY(-4px) translateZ(6px);
+  box-shadow: var(--shadow-3d-hover);
+  border-color: #B8CEE8;
+}
+
+.metric-card-clean:hover::after {
+  background: linear-gradient(90deg, var(--pro-blue), #1A73E8);
+}
+
+.metric-icon-bubble {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.icon-blue { background-color: var(--light-blue); color: var(--primary-navy); }
+.icon-green { background-color: var(--success-bg); color: var(--success-green); }
+.icon-amber { background-color: var(--warning-bg); color: var(--warning-amber); }
+.icon-red { background-color: var(--fraud-bg); color: var(--fraud-red); }
+
+.metric-card-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+  margin-top: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.metric-card-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--deep-blue);
+  line-height: 1.15;
+}
+
+.metric-card-subtext {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 0.35rem;
+}
+
+/* Tables (Google Enterprise / Banking Style) */
+.table-enterprise {
+  width: 100%;
+  margin-bottom: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table-enterprise th {
+  background-color: #F8FAFD;
+  color: var(--text-secondary);
+  font-size: 0.725rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.75rem 1rem;
+  border-top: none;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+
+.table-enterprise td {
+  padding: 0.85rem 1rem;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-dark);
+  font-size: 0.85rem;
+  background-color: #FFFFFF;
+}
+
+.table-enterprise tbody tr:hover td {
+  background-color: #F8FAFD;
+}
+
+/* Risk Badges (Clear Green/Amber/Red) */
+.badge-risk {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 50px;
+  font-size: 0.725rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.badge-low-risk {
+  background-color: var(--success-bg);
+  color: var(--success-green);
+  border: 1px solid var(--success-border);
+}
+
+.badge-suspicious,
+.badge-medium-risk {
+  background-color: var(--warning-bg);
+  color: var(--warning-amber);
+  border: 1px solid var(--warning-border);
+}
+
+.badge-high-risk,
+.badge-fraud-alert {
+  background-color: var(--fraud-bg);
+  color: var(--fraud-red);
+  border: 1px solid var(--fraud-border);
+}
+
+.badge-neutral {
+  background-color: #F1F3F4;
+  color: var(--text-secondary);
+  border: 1px solid #DADCE0;
+}
+
+.badge-primary-soft {
+  background-color: var(--light-blue);
+  color: var(--primary-navy);
+  border: 1px solid #D2E3FC;
+}
+
+/* Action Buttons */
+.btn-enterprise-primary {
+  background-color: var(--pro-blue);
+  color: #FFFFFF;
+  border: 1px solid var(--pro-blue);
+  font-weight: 500;
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.btn-enterprise-primary:hover {
+  background-color: var(--pro-blue-hover);
+  border-color: var(--pro-blue-hover);
+  color: #FFFFFF;
+}
+
+.btn-enterprise-navy {
+  background-color: var(--primary-navy);
+  color: #FFFFFF;
+  border: 1px solid var(--primary-navy);
+  font-weight: 500;
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.btn-enterprise-navy:hover {
+  background-color: var(--deep-blue);
+  border-color: var(--deep-blue);
+  color: #FFFFFF;
+}
+
+.btn-enterprise-outline {
+  background-color: #FFFFFF;
+  color: var(--primary-navy);
+  border: 1px solid var(--border-subtle);
+  font-weight: 500;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.btn-enterprise-outline:hover {
+  background-color: var(--light-blue);
+  border-color: #C2D7EF;
+  color: var(--deep-blue);
+}
+
+/* Filter Bar */
+.filter-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.15rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-control, .form-select {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  color: var(--text-dark);
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--pro-blue);
+  box-shadow: 0 0 0 2px rgba(66, 133, 244, 0.2);
+}
+
+/* Risk Meter Bar */
+.risk-meter {
+  height: 8px;
+  background-color: #E8EAED;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.risk-meter-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+
+/* Callout Note */
+.callout-banking {
+  background-color: var(--light-blue);
+  border-left: 4px solid var(--pro-blue);
+  padding: 0.85rem 1.15rem;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--deep-blue);
+  font-size: 0.825rem;
+}
+
+.callout-banking strong {
+  color: var(--deep-blue);
+}
+
+/* Auth / Login Container */
+.auth-page-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0B2545 0%, #123B5D 100%);
+  padding: 2rem 1rem;
+}
+
+.auth-card {
+  background: #FFFFFF;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 440px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+.auth-header {
+  padding: 2.25rem 2rem 1.25rem 2rem;
+  text-align: center;
+}
+
+.auth-body {
+  padding: 0 2rem 2.25rem 2rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 991.98px) {
+  .subnav-tabs {
+    padding-bottom: 0.25rem;
+  }
+  .subnav-link {
+    padding: 0.65rem 0.65rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* =====================================================================
+   3D & AI Enterprise Visual System (Modern FinTech & Cyber Surveillance)
+   ===================================================================== */
+
+/* 3D AI Neural Telemetry Hero Banner */
+.ai-telemetry-hero {
+  background: linear-gradient(135deg, #081B33 0%, #0B2545 40%, #123B5D 100%);
+  border: 1px solid rgba(66, 133, 244, 0.35);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 10px 30px -5px rgba(11, 37, 69, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+  position: relative;
+  overflow: hidden;
+  color: #FFFFFF;
+  margin-bottom: 1.5rem;
+  padding: 1.25rem 1.75rem;
+}
+
+.ai-telemetry-hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(66, 133, 244, 0.18) 0%, rgba(24, 128, 56, 0.08) 45%, transparent 70%);
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(20px);
+}
+
+.ai-telemetry-hero::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+/* 3D Quantum / AI Status Pulsing Dot */
+.neural-pulse-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #34A853;
+  display: inline-block;
+  position: relative;
+  box-shadow: 0 0 10px #34A853;
+}
+
+.neural-pulse-dot::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(52, 168, 83, 0.6);
+  animation: pulse-quantum 2s infinite cubic-bezier(0.36, 0, 0, 1);
+}
+
+@keyframes pulse-quantum {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+/* 3D Microchip & Circuit Visual Elements */
+.chip-3d-badge {
+  background: linear-gradient(135deg, rgba(66, 133, 244, 0.15) 0%, rgba(18, 59, 93, 0.4) 100%);
+  border: 1px solid rgba(66, 133, 244, 0.4);
+  border-radius: var(--radius-sm);
+  padding: 0.3rem 0.65rem;
+  font-family: 'Roboto Mono', monospace, sans-serif;
+  font-size: 0.725rem;
+  letter-spacing: 0.05em;
+  color: #D2E3FC;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* 3D Beveled Risk Badges */
+.badge-3d {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transition: transform 0.15s ease;
+}
+.badge-3d:hover {
+  transform: translateY(-1px) scale(1.02);
+}
+
+/* 3D Isometric SVG Illustrations Container */
+.isometric-hero-art {
+  filter: drop-shadow(0 15px 25px rgba(11, 37, 69, 0.25));
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.isometric-hero-art:hover {
+  transform: perspective(800px) rotateY(-8deg) rotateX(4deg) translateY(-6px);
+}
+
+/* 3D Confusion Matrix Cells */
+.cm-cell-3d {
+  padding: 1.1rem 0.75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.cm-cell-3d:hover {
+  transform: perspective(500px) translateZ(8px) translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* 3D Enterprise Split Login Presentation */
+.auth-split-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 10% 20%, #123B5D 0%, #0B2545 60%, #051426 100%);
+  padding: 2.5rem 1rem;
+}
+
+.auth-split-card {
+  background: #FFFFFF;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-3d-float);
+  width: 100%;
+  max-width: 960px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  flex-direction: column;
+}
+@media (min-width: 768px) {
+  .auth-split-card {
+    flex-direction: row;
+  }
+}
+
+.auth-split-brand {
+  background: linear-gradient(135deg, #0B2545 0%, #123B5D 100%);
+  padding: 3rem 2.5rem;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  flex: 1 1 45%;
+}
+.auth-split-brand::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+}
+
+.auth-split-form {
+  padding: 3rem 2.5rem;
+  background: #FFFFFF;
+  flex: 1 1 55%;
+}
+
